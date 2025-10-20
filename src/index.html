@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大富翁幸福人生計分卡</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>大富翁幸福人生計分卡</h1>
+        
+        <div class="players-grid">
+            <!-- 紅色玩家 -->
+            <div class="player-card red">
+                <div class="player-header">
+                    <input type="text" class="player-name" placeholder="玩家暱稱" maxlength="20">
+                </div>
+                
+                <!-- 第1部分：目標 -->
+                <section class="section goals">
+                    <h3>目標</h3>
+                    <div class="goal-inputs">
+                        <div class="input-group">
+                            <label>星星數</label>
+                            <input type="number" class="goal-star" min="0" value="0" data-player="red">
+                        </div>
+                        <div class="input-group">
+                            <label>愛心數</label>
+                            <input type="number" class="goal-heart" min="0" value="0" data-player="red">
+                        </div>
+                        <div class="input-group">
+                            <label>現金 x 1000</label>
+                            <input type="number" class="goal-cash" min="0" value="0" data-player="red">
+                        </div>
+                        <div class="input-group total">
+                            <label>總計</label>
+                            <input type="number" class="goal-total" readonly value="0">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 第2部分：大學完成學業 -->
+                <section class="section university">
+                    <h3>大學完成學業</h3>
+                    <div class="checkbox-grid">
+                        <label><input type="checkbox"> 農科</label>
+                        <label><input type="checkbox"> 經營</label>
+                        <label><input type="checkbox"> 政治</label>
+                        <label><input type="checkbox"> 藝術</label>
+                        <label><input type="checkbox"> 工程</label>
+                        <label><input type="checkbox"> 航空</label>
+                    </div>
+                </section>
+
+                <!-- 第3部分：職業紀錄 -->
+                <section class="section career">
+                    <h3>職業紀錄</h3>
+                    <div class="checkbox-grid">
+                        <label><input type="checkbox"> 生計農業</label>
+                        <label><input type="checkbox"> 經營企業</label>
+                        <label><input type="checkbox"> 航海</label>
+                        <label><input type="checkbox"> 從事政治</label>
+                        <label><input type="checkbox"> 電影明星</label>
+                        <label><input type="checkbox"> 開發鈾礦</label>
+                        <label><input type="checkbox"> 火星探險</label>
+                    </div>
+                </section>
+
+                <!-- 第4部分：薪級、快樂、名譽 -->
+                <section class="section status">
+                    <div class="status-item">
+                        <h4>薪級</h4>
+                        <div class="counter">
+                            <button class="btn-minus" data-target="salary-red">-</button>
+                            <input type="number" id="salary-red" class="salary" min="2000" step="1000" value="2000">
+                            <button class="btn-plus" data-target="salary-red">+</button>
+                        </div>
+                    </div>
+                    
+                    <div class="status-item">
+                        <h4>快樂(愛心數)</h4>
+                        <div class="counter">
+                            <button class="btn-minus" data-target="happiness-red">-</button>
+                            <input type="number" id="happiness-red" class="happiness" min="0" value="0">
+                            <button class="btn-plus" data-target="happiness-red">+</button>
+                        </div>
+                    </div>
+                    
+                    <div class="status-item">
+                        <h4>名譽(星星數)</h4>
+                        <div class="counter">
+                            <button class="btn-minus" data-target="reputation-red">-</button>
+                            <input type="number" id="reputation-red" class="reputation" min="0" value="0">
+                            <button class="btn-plus" data-target="reputation-red">+</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- 藍色玩家 -->
+            <div class="player-card blue">
+                <div class="player-header">
+                    <input type="text" class="player-name" placeholder="玩家暱稱" maxlength="20">
+                </div>
+                
+                <section class="section goals">
+                    <h3>目標</h3>
+                    <div class="goal-inputs">
+                        <div class="input-group">
+                            <label>星星數</label>
+                            <input type="number" class="goal-star" min="0" value="0" data-player="blue">
+                        </div>
+                        <div class="input-group">
+                            <label>愛心數</label>
+                            <input type="number" class="goal-heart" min="0" value="0" data-player="blue">
+                        </div>
+                        <div class="input-group">
+                            <label>現金 x 1000</label>
+                            <input type="number" class="goal-cash" min="0" value="0" data-player="blue">
+                        </div>
+                        <div class="input-group total">
+                            <label>總計</label>
+                            <input type="number" class="goal-total" readonly value="0">
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section university">
+                    <h3>大學完成學業</h3>
+                    <div class="checkbox-grid">
+                        <label><input type="checkbox"> 農科</label>
+                        <label><input type="checkbox"> 經營</label>
+                        <label><input type="checkbox"> 政治</label>
+                        <label><input type="checkbox"> 藝術</label>
+                        <label><input type="checkbox"> 工程</label>
+                        <label><input type="checkbox"> 航空</label>
+                    </div>
+                </section>
+
+                <section class="section career">
+                    <h3>職業紀錄</h3>
+                    <div class="checkbox-grid">
+                        <label><input type="checkbox"> 生計農業</label>
+                        <label><input type="checkbox"> 經營企業</label>
+                        <label><input type="checkbox"> 航海</label>
+                        <label><input type="checkbox"> 從事政治</label>
+                        <label><input type="checkbox"> 電影明星</label>
+                        <label><input type="checkbox"> 開發鈾礦</label>
+                        <label><input type="checkbox"> 火星探險</label>
+                    </div>
+                </section>
+
+                <section class="section status">
+                    <div class="status-item">
+                        <h4>薪級</h4>
+                        <div class="counter">
+                            <button class="btn-minus" data-target="salary-blue">-</button>
+                            <input type="number" id="salary-blue" class="salary" min="2000" step="1000" value="2000">
+                            <button class="btn-plus" data-target="salary-blue">+</button>
+                        </div>
+                    </div>
+                    
+                    <div class="status-item">
+                        <h4>快樂(愛心數)</h4>
+                        <div class="counter">
+                            <button class="btn-minus" data-target="happiness-blue">-</button>
+                            <input type="number" id="happiness-blue" class="happiness" min="0" value="0">
+                            <button class="btn-plus" data-target="happiness-blue">+</button>
+                        </div>
+                    </div>
+                    
+                    <div class="status-item">
+                        <h4>名譽(星星數)</h4>
+                        <div class="counter">
+                            <button class="btn-minus" data-target="reputation-blue">-</button>
+                            <input type="number" id="reputation-blue" class="reputation" min="0" value="0">
+                            <button class="btn-plus" data-target="reputation-blue">+</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- 綠色玩家 -->
+            <div class="player-card green">
+                <div class="player-header">
+                    <input type="text" class="player-name" placeholder="玩家暱稱" maxlength="20">
+                </div>
+                
+                <section class="section goals">
+                    <h3>目標</h3>
+                    <div class="goal-inputs">
+                        <div class="input-group">
+                            <label>星星數</label>
+                            <input type="number" class="goal-star" min="0" value="0" data-player="green">
+                        </div>
+                        <div class="input-group">
+                            <label>愛心數</label>
+                            <input type="number" class="goal-heart" min="0" value="0" data-player="green">
+                        </div>
+                        <div class="input-group">
+                            <label>現金 x 1000</label>
+                            <input type="number" class="goal-cash" min="0" value="0" data-player="green">
+                        </div>
+                        <div class="input-group total">
+                            <label>總計</label>
+                            <input type="number" class="goal-total" readonly value="0">
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section university">
+                    <h3>大學完成學業</h3>
+                    <div class="checkbox-grid">
+                        <label><input type="checkbox"> 農科</label>
+                        <label><input type="checkbox"> 經營</label>
+                        <label><input type="checkbox"> 政治</label>
+                        <label><input type="checkbox"> 藝術</label>
+                        <label><input type="checkbox"> 工程</label>
+                        <label><input type="checkbox"> 航空</label>
+                    </div>
+                </section>
+
+                <section class="section career">
+                    <h3>職業紀錄</h3>
+                    <div class="checkbox-grid">
+                        <label><input type="checkbox"> 生計農業</label>
+                        <label><input type="checkbox"> 經營企業</label>
+                        <label><input type="checkbox"> 航海</label>
+                        <label><input type="checkbox"> 從事政治</label>
+                        <label><input type="checkbox"> 電影明星</label>
+                        <label><input type="checkbox"> 開發鈾礦</label>
+                        <label><input type="checkbox"> 火星探險</label>
+                    </div>
+                </section>
+
+                <section class="section status">
+                    <div class="status-item">
+                        <h4>薪級</h4>
+                        <div class="counter">
+                            <button class="btn-minus" data-target="salary-green">-</button>
+                            <input type="number" id="salary-green" class="salary" min="2000" step="1000" value="2000">
+                            <button class="btn-plus" data-target="salary-green">+</button>
+                        </div>
+                    </div>
+                    
+                    <div class="status-item">
+                        <h4>快樂(愛心數)</h4>
+                        <div class="counter">
+                            <button class="btn-minus" data-target="happiness-green">-</button>
+                            <input type="number" id="happiness-green" class="happiness" min="0" value="0">
+                            <button class="btn-plus" data-target="happiness-green">+</button>
+                        </div>
+                    </div>
+                    
+                    <div class="status-item">
+                        <h4>名譽(星星數)</h4>
+                        <div class="counter">
+                            <button class="btn-minus" data-target="reputation-green">-</button>
+                            <input type="number" id="reputation-green" class="reputation" min="0" value="0">
+                            <button class="btn-plus" data-target="reputation-green">+</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- 黃色玩家 -->
+            <div class="player-card yellow">
+                <div class="player-header">
+                    <input type="text" class="player-name" placeholder="玩家暱稱" maxlength="20">
+                </div>
+                
+                <section class="section goals">
+                    <h3>目標</h3>
+                    <div class="goal-inputs">
+                        <div class="input-group">
+                            <label>星星數</label>
+                            <input type="number" class="goal-star" min="0" value="0" data-player="yellow">
+                        </div>
+                        <div class="input-group">
+                            <label>愛心數</label>
+                            <input type="number" class="goal-heart" min="0" value="0" data-player="yellow">
+                        </div>
+                        <div class="input-group">
+                            <label>現金 x 1000</label>
+                            <input type="number" class="goal-cash" min="0" value="0" data-player="yellow">
+                        </div>
+                        <div class="input-group total">
+                            <label>總計</label>
+                            <input type="number" class="goal-total" readonly value="0">
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section university">
+                    <h3>大學完成學業</h3>
+                    <div class="checkbox-grid">
+                        <label><input type="checkbox"> 農科</label>
+                        <label><input type="checkbox"> 經營</label>
+                        <label><input type="checkbox"> 政治</label>
+                        <label><input type="checkbox"> 藝術</label>
+                        <label><input type="checkbox"> 工程</label>
+                        <label><input type="checkbox"> 航空</label>
+                    </div>
+                </section>
+
+                <section class="section career">
+                    <h3>職業紀錄</h3>
+                    <div class="checkbox-grid">
+                        <label><input type="checkbox"> 生計農業</label>
+                        <label><input type="checkbox"> 經營企業</label>
+                        <label><input type="checkbox"> 航海</label>
+                        <label><input type="checkbox"> 從事政治</label>
+                        <label><input type="checkbox"> 電影明星</label>
+                        <label><input type="checkbox"> 開發鈾礦</label>
+                        <label><input type="checkbox"> 火星探險</label>
+                    </div>
+                </section>
+
+                <section class="section status">
+                    <div class="status-item">
+                        <h4>薪級</h4>
+                        <div class="counter">
+                            <button class="btn-minus" data-target="salary-yellow">-</button>
+                            <input type="number" id="salary-yellow" class="salary" min="2000" step="1000" value="2000">
+                            <button class="btn-plus" data-target="salary-yellow">+</button>
+                        </div>
+                    </div>
+                    
+                    <div class="status-item">
+                        <h4>快樂(愛心數)</h4>
+                        <div class="counter">
+                            <button class="btn-minus" data-target="happiness-yellow">-</button>
+                            <input type="number" id="happiness-yellow" class="happiness" min="0" value="0">
+                            <button class="btn-plus" data-target="happiness-yellow">+</button>
+                        </div>
+                    </div>
+                    
+                    <div class="status-item">
+                        <h4>名譽(星星數)</h4>
+                        <div class="counter">
+                            <button class="btn-minus" data-target="reputation-yellow">-</button>
+                            <input type="number" id="reputation-yellow" class="reputation" min="0" value="0">
+                            <button class="btn-plus" data-target="reputation-yellow">+</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
