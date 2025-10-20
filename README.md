@@ -1,5 +1,5 @@
 # PursuitofHappinessScoreSheet
-大富翁幸福人生的線上計分卡
+[大富翁幸福人生的線上計分卡](./src/index.html)
 # 技術說明
 這是一個純前端的網站，如果可以就只用HTML + CSS開發。支援RWD
 # 畫面說明
